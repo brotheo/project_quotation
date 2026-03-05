@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Project Quotation — Bike Leasing Centralized Data Bank</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: 11pt;
+      color: #1a1a2e;
+      background: #f4f6fb;
+      padding: 0;
+    }
+    .page {
+      max-width: 820px;
+      margin: 30px auto;
+      background: #ffffff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.10);
+    }
+
+    /* ── Header ── */
+    .header {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 60%, #0f3460 100%);
+      color: #ffffff;
+      padding: 38px 44px 32px;
+    }
+    .header .logo-line {
+      font-size: 9pt;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #e94560;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    .header h1 {
+      font-size: 22pt;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+    .header .subtitle {
+      font-size: 11pt;
+      color: #a8b2d8;
+      margin-bottom: 18px;
+    }
+    .header .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      font-size: 9pt;
+      color: #8892b0;
+    }
+    .header .meta span strong { color: #ccd6f6; }
+
+    /* ── Section band ── */
+    .band {
+      padding: 10px 44px;
+      font-size: 9pt;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #ffffff;
+    }
+    .band-dev     { background: #0284c7; }
+    .band-infra   { background: #16a34a; }
+    .band-summary { background: #7c3aed; }
+    .band-terms   { background: #d97706; }
+    .band-maint   { background: #dc2626; }
+
+    /* ── Body ── */
+    .body { padding: 0 44px 44px; }
+    .section { margin-top: 28px; margin-bottom: 8px; }
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .section-icon {
+      width: 38px; height: 38px;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 17px; flex-shrink: 0;
+    }
+    .icon-blue   { background: #dbeafe; }
+    .icon-green  { background: #dcfce7; }
+    .icon-purple { background: #ede9fe; }
+    .icon-orange { background: #ffedd5; }
+    .icon-red    { background: #fee2e2; }
+    .icon-sky    { background: #e0f2fe; }
+
+    .section-title h2 { font-size: 13pt; font-weight: 700; color: #0f3460; }
+    .section-title p  { font-size: 9pt; color: #64748b; margin-top: 1px; }
+
+    /* ── Tables ── */
+    table { width: 100%; border-collapse: collapse; font-size: 10pt; margin-bottom: 8px; }
+    thead tr { background: #0f3460; color: #ffffff; }
+    thead th { padding: 9px 12px; text-align: left; font-weight: 600; font-size: 9pt; letter-spacing: 0.4px; }
+    tbody tr:nth-child(even) { background: #f8fafc; }
+    tbody tr:nth-child(odd)  { background: #ffffff; }
+    tbody td { padding: 8px 12px; color: #334155; border-bottom: 1px solid #e2e8f0; }
+    tbody td strong { color: #0f3460; }
+    tfoot tr { background: #1e293b; }
+    tfoot td { padding: 9px 12px; color: #ffffff; font-weight: 700; font-size: 10pt; }
+
+    /* ── Cards ── */
+    .cards-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-bottom: 16px; }
+    .cards-2 { display: grid; grid-template-columns: repeat(2,1fr); gap: 12px; margin-bottom: 16px; }
+    .card {
+      background: #f8fafc; border: 1px solid #e2e8f0;
+      border-radius: 8px; padding: 14px 16px;
+    }
+    .card.highlight { background: #f0fdf4; border-color: #86efac; }
+    .card.warn      { background: #fffbeb; border-color: #fcd34d; }
+    .card.best      { background: #f0f9ff; border-color: #7dd3fc; border-width: 2px; }
+    .card-value { font-size: 17pt; font-weight: 800; color: #0f3460; line-height: 1; margin-bottom: 4px; }
+    .card-label { font-size: 8.5pt; color: #64748b; line-height: 1.3; }
+    .card-title { font-size: 10pt; font-weight: 700; color: #0f3460; margin-bottom: 6px; }
+    .card-body  { font-size: 9pt; color: #475569; line-height: 1.55; }
+    .card-tag   { display:inline-block; margin-top:8px; padding:2px 10px; border-radius:99px; font-size:8pt; font-weight:700; }
+    .tag-best   { background:#dcfce7; color:#15803d; }
+    .tag-good   { background:#dbeafe; color:#1d4ed8; }
+    .tag-safe   { background:#ede9fe; color:#6d28d9; }
+
+    /* ── Badges ── */
+    .badge { display:inline-block; padding:2px 10px; border-radius:99px; font-size:8.5pt; font-weight:700; }
+    .badge-done    { background:#dcfce7; color:#15803d; }
+    .badge-monthly { background:#dbeafe; color:#1d4ed8; }
+    .badge-once    { background:#ffedd5; color:#c2410c; }
+    .badge-free    { background:#f1f5f9; color:#475569; }
+    .badge-phase1  { background:#dcfce7; color:#15803d; }
+    .badge-phase2  { background:#dbeafe; color:#1d4ed8; }
+    .badge-phase3  { background:#ede9fe; color:#6d28d9; }
+    .badge-rec     { background:#fef3c7; color:#92400e; }
+
+    /* ── Callout ── */
+    .callout {
+      background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+      border-left: 4px solid #0284c7;
+      border-radius: 0 8px 8px 0;
+      padding: 14px 18px; margin: 16px 0;
+    }
+    .callout p { font-size: 10.5pt; color: #0369a1; line-height: 1.6; }
+    .callout strong { color: #0c4a6e; }
+
+    .callout-green {
+      background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+      border-left: 4px solid #16a34a;
+      border-radius: 0 8px 8px 0;
+      padding: 14px 18px; margin: 16px 0;
+    }
+    .callout-green p { font-size: 10.5pt; color: #15803d; line-height: 1.6; }
+    .callout-green strong { color: #14532d; }
+
+    .callout-orange {
+      background: linear-gradient(135deg, #fffbeb, #fef3c7);
+      border-left: 4px solid #d97706;
+      border-radius: 0 8px 8px 0;
+      padding: 14px 18px; margin: 16px 0;
+    }
+    .callout-orange p { font-size: 10.5pt; color: #92400e; line-height: 1.6; }
+    .callout-orange strong { color: #78350f; }
+
+    .callout-red {
+      background: linear-gradient(135deg, #fef2f2, #fee2e2);
+      border-left: 4px solid #dc2626;
+      border-radius: 0 8px 8px 0;
+      padding: 14px 18px; margin: 16px 0;
+    }
+    .callout-red p { font-size: 10.5pt; color: #991b1b; line-height: 1.6; }
+    .callout-red strong { color: #7f1d1d; }
+
+    /* ── Divider ── */
+    .divider { border: none; border-top: 1.5px solid #e2e8f0; margin: 24px 0; }
+
+    /* ── Bullet list ── */
+    .bullet-list { list-style:none; margin:0 0 12px 0; padding:0; }
+    .bullet-list li {
+      font-size: 10pt; color: #334155; line-height: 1.65;
+      padding: 3px 0 3px 22px; position: relative;
+    }
+    .bullet-list li::before {
+      content: "▸"; position: absolute; left: 4px;
+      color: #e94560; font-size: 10pt;
+    }
+    .bullet-list li strong { color: #0f3460; }
+
+    /* ── Summary big row ── */
+    .summary-box {
+      background: linear-gradient(135deg, #1e293b, #0f3460);
+      border-radius: 10px; padding: 22px 28px; margin: 20px 0;
+      color: #ffffff;
+    }
+    .summary-box h3 { font-size: 9pt; color: #94a3b8; margin-bottom: 14px; letter-spacing: 1px; text-transform: uppercase; }
+    .summary-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .summary-row:last-child { border-bottom: none; padding-top: 14px; margin-top: 4px; }
+    .summary-label { font-size: 10pt; color: #cbd5e1; }
+    .summary-value { font-size: 12pt; font-weight: 700; color: #ffffff; }
+    .summary-value.accent { color: #38bdf8; }
+    .summary-value.green  { color: #4ade80; }
+    .summary-value.total  { font-size: 15pt; color: #fbbf24; }
+    .summary-value.grand  { font-size: 17pt; color: #fbbf24; }
+
+    /* ── Timeline ── */
+    .timeline {
+      display: flex;
+      gap: 0;
+      margin-bottom: 20px;
+    }
+    .tl-item {
+      flex: 1;
+      text-align: center;
+      position: relative;
+    }
+    .tl-item:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      top: 16px;
+      right: -1px;
+      width: 50%;
+      height: 2px;
+      background: #e2e8f0;
+      z-index: 0;
+    }
+    .tl-item:not(:first-child)::before {
+      content: "";
+      position: absolute;
+      top: 16px;
+      left: 0;
+      width: 50%;
+      height: 2px;
+      background: #e2e8f0;
+      z-index: 0;
+    }
+    .tl-dot {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      margin: 0 auto 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12pt;
+      font-weight: 700;
+      position: relative;
+      z-index: 1;
+    }
+    .tl-m1 { background: #dcfce7; border: 2px solid #16a34a; color: #15803d; }
+    .tl-m2 { background: #dbeafe; border: 2px solid #2563eb; color: #1d4ed8; }
+    .tl-m3 { background: #ede9fe; border: 2px solid #7c3aed; color: #6d28d9; }
+    .tl-month {
+      font-size: 8.5pt;
+      font-weight: 700;
+      color: #0f3460;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .tl-desc {
+      font-size: 8pt;
+      color: #64748b;
+      line-height: 1.4;
+      margin-top: 3px;
+    }
+    .tl-price {
+      font-size: 10pt;
+      font-weight: 800;
+      color: #0f3460;
+      margin-top: 6px;
+    }
+
+    /* ── Signature ── */
+    .sig-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      margin: 32px 0 12px;
+    }
+    .sig-box {
+      border-top: 1.5px solid #cbd5e1;
+      padding-top: 10px;
+    }
+    .sig-box .sig-label {
+      font-size: 9pt;
+      color: #64748b;
+      margin-bottom: 40px;
+    }
+    .sig-box .sig-line {
+      border-bottom: 1px dashed #94a3b8;
+      margin-bottom: 6px;
+      height: 1px;
+    }
+    .sig-box .sig-name {
+      font-size: 9pt;
+      color: #334155;
+      font-weight: 600;
+    }
+    .sig-box .sig-date {
+      font-size: 8.5pt;
+      color: #94a3b8;
+      margin-top: 2px;
+    }
+
+    /* ── Footer ── */
+    .footer {
+      background: #1a1a2e; color: #8892b0;
+      padding: 18px 44px;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 8.5pt;
+    }
+    .footer strong { color: #ccd6f6; }
+
+    /* ══════════════════════════════════════════════════════ */
+    /* MOBILE RESPONSIVE                                     */
+    /* ══════════════════════════════════════════════════════ */
+
+    /* ── Tablet (≤768px) ── */
+    @media (max-width: 768px) {
+      body { font-size: 10pt; }
+      .page { margin: 0; border-radius: 0; box-shadow: none; }
+
+      .header { padding: 28px 24px 24px; }
+      .header h1 { font-size: 18pt; }
+      .header .subtitle { font-size: 10pt; }
+      .header .meta { gap: 12px 20px; font-size: 8.5pt; }
+
+      .band { padding: 10px 24px; font-size: 8pt; letter-spacing: 1.5px; }
+      .body { padding: 0 24px 32px; }
+
+      .cards-3 { grid-template-columns: 1fr; }
+      .cards-2 { grid-template-columns: 1fr; }
+
+      .card-value { font-size: 15pt; }
+
+      /* Tables: horizontal scroll wrapper */
+      table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; white-space: nowrap; }
+      thead, tbody, tfoot { display: table; width: 100%; }
+      thead th { padding: 8px 10px; font-size: 8pt; }
+      tbody td { padding: 7px 10px; font-size: 9pt; }
+      tfoot td { padding: 8px 10px; font-size: 9pt; }
+
+      .section-title h2 { font-size: 12pt; }
+
+      .summary-box { padding: 18px 20px; }
+      .summary-row { flex-direction: column; align-items: flex-start; gap: 4px; padding: 10px 0; }
+      .summary-value { font-size: 11pt; }
+      .summary-value.total { font-size: 14pt; }
+      .summary-value.grand { font-size: 15pt; }
+
+      .timeline { flex-direction: column; gap: 16px; align-items: stretch; }
+      .tl-item { display: flex; align-items: center; gap: 14px; text-align: left; }
+      .tl-item:not(:last-child)::after,
+      .tl-item:not(:first-child)::before { display: none; }
+      .tl-dot { margin: 0; flex-shrink: 0; }
+      .tl-info { display: flex; flex-direction: column; }
+      .tl-price { margin-top: 2px; }
+
+      .sig-grid { grid-template-columns: 1fr; gap: 28px; }
+
+      .footer { padding: 16px 24px; flex-direction: column; gap: 6px; text-align: center; }
+
+      .callout, .callout-green, .callout-orange, .callout-red { padding: 12px 14px; }
+      .callout p, .callout-green p, .callout-orange p, .callout-red p { font-size: 9.5pt; }
+
+      .bullet-list li { font-size: 9.5pt; padding-left: 18px; }
+    }
+
+    /* ── Small phone (≤480px) ── */
+    @media (max-width: 480px) {
+      .header { padding: 22px 18px 20px; }
+      .header h1 { font-size: 16pt; }
+      .header .logo-line { font-size: 8pt; letter-spacing: 2px; }
+      .header .meta { flex-direction: column; gap: 6px; }
+
+      .band { padding: 9px 18px; font-size: 7.5pt; letter-spacing: 1px; }
+      .body { padding: 0 18px 28px; }
+
+      .section { margin-top: 20px; }
+      .section-title { gap: 10px; }
+      .section-icon { width: 32px; height: 32px; font-size: 14px; }
+      .section-title h2 { font-size: 11pt; }
+      .section-title p { font-size: 8pt; }
+
+      .card { padding: 12px 14px; }
+      .card-value { font-size: 14pt; }
+      .card-label { font-size: 8pt; }
+      .card-title { font-size: 9pt; }
+      .card-body { font-size: 8.5pt; }
+
+      .summary-box { padding: 16px 16px; border-radius: 8px; }
+      .summary-box h3 { font-size: 8pt; }
+      .summary-label { font-size: 9pt; }
+      .summary-value { font-size: 10pt; }
+      .summary-value.total { font-size: 13pt; }
+      .summary-value.grand { font-size: 14pt; }
+
+      .divider { margin: 18px 0; }
+
+      .footer { padding: 14px 18px; font-size: 7.5pt; }
+
+      /* Make tables more readable on tiny screens */
+      table { font-size: 8.5pt; }
+      thead th { padding: 6px 8px; font-size: 7.5pt; }
+      tbody td { padding: 6px 8px; font-size: 8.5pt; }
+      tfoot td { padding: 7px 8px; font-size: 8.5pt; }
+    }
+
+    /* ── Print ── */
+    @media print {
+      body { background: #ffffff; }
+      .page { max-width: 100%; margin: 0; box-shadow: none; border-radius: 0; }
+      .band, .header, .footer, thead tr, tfoot tr, .badge, .callout, .callout-green,
+      .callout-orange, .callout-red, .summary-box, .card.best, .card.highlight,
+      .card-tag, .section-icon, .tl-dot { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ══════════════════════════════════════════════════════ -->
+  <!-- HEADER                                                -->
+  <!-- ══════════════════════════════════════════════════════ -->
+  <div class="header">
+    <div class="logo-line">Pobpa — Software Development</div>
+    <h1>Project Quotation<br/>Centralized Data Bank</h1>
+    <div class="subtitle">Full Development + Infrastructure + Maintenance — 3-Month Delivery</div>
+    <div class="meta">
+      <span><strong>Quotation No:</strong> QT-2026-001</span>
+      <span><strong>Date:</strong> March 5, 2026</span>
+      <span><strong>Valid Until:</strong> April 5, 2026</span>
+      <span><strong>Client:</strong> Bike Leasing Co., Ltd.</span>
+    </div>
+  </div>
+
+  <!-- KPI summary cards -->
+  <div class="body">
+    <div style="margin-top:28px;">
+      <div class="cards-3">
+        <div class="card">
+          <div class="card-value">฿255,000</div>
+          <div class="card-label">Total development fee (3 months)</div>
+        </div>
+        <div class="card">
+          <div class="card-value">฿3,460</div>
+          <div class="card-label">Monthly cloud infrastructure</div>
+        </div>
+        <div class="card">
+          <div class="card-value">฿15,800</div>
+          <div class="card-label">Local backup server (one-time)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project timeline -->
+    <div class="timeline" style="margin-top:20px;">
+      <div class="tl-item">
+        <div class="tl-dot tl-m1">1</div>
+        <div class="tl-info">
+          <div class="tl-month">Month 1</div>
+          <div class="tl-desc">Database &amp; API<br/>Foundation</div>
+          <div class="tl-price">฿90,000</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot tl-m2">2</div>
+        <div class="tl-info">
+          <div class="tl-month">Month 2</div>
+          <div class="tl-desc">Admin Web<br/>Dashboard</div>
+          <div class="tl-price">฿95,000</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot tl-m3">3</div>
+        <div class="tl-info">
+          <div class="tl-month">Month 3</div>
+          <div class="tl-desc">Accounting &amp;<br/>Automation</div>
+          <div class="tl-price">฿70,000</div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider"/>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════ -->
+  <!-- PART 1: DEVELOPMENT BREAKDOWN                         -->
+  <!-- ══════════════════════════════════════════════════════ -->
+  <div class="band band-dev">💻 Part 1 — Software Development (฿255,000)</div>
+  <div class="body">
+
+    <!-- ── Month 1 ── -->
+    <div class="section">
+      <div class="section-title">
+        <div class="section-icon icon-green">🗄️</div>
+        <div>
+          <h2>Month 1 — Database &amp; API Foundation</h2>
+          <p>Weeks 1–4 · Core data infrastructure and secure backend API</p>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th style="width:5%">#</th>
+            <th style="width:35%">Deliverable</th>
+            <th>Detail</th>
+            <th style="text-align:right;width:15%">Amount (THB)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1.1</td>
+            <td><strong>Database Design &amp; Schema</strong></td>
+            <td>14 tables with full normalization (3NF), enums, constraints, relationships. PostgreSQL on Supabase.</td>
+            <td style="text-align:right">฿18,000</td>
+          </tr>
+          <tr>
+            <td>1.2</td>
+            <td><strong>Reference Data &amp; Seed Data</strong></td>
+            <td>77 Thai provinces, 15+ bike brands, vehicle model catalogue, default system settings</td>
+            <td style="text-align:right">฿5,000</td>
+          </tr>
+          <tr>
+            <td>1.3</td>
+            <td><strong>Performance Indexes &amp; Views</strong></td>
+            <td>18 indexes for optimized queries. 3 pre-built report views (overdue, revenue, dashboard)</td>
+            <td style="text-align:right">฿5,000</td>
+          </tr>
+          <tr>
+            <td>1.4</td>
+            <td><strong>REST API — Core Modules</strong></td>
+            <td>FastAPI backend: Customers, Products, Dealers, Contracts, Payments, Guarantors, Reports — full CRUD with validation</td>
+            <td style="text-align:right">฿30,000</td>
+          </tr>
+          <tr>
+            <td>1.5</td>
+            <td><strong>Authentication &amp; Security</strong></td>
+            <td>JWT login, bcrypt passwords, role-based access control (Admin / Manager / Staff / Viewer)</td>
+            <td style="text-align:right">฿12,000</td>
+          </tr>
+          <tr>
+            <td>1.6</td>
+            <td><strong>User Management API</strong></td>
+            <td>Create/deactivate staff accounts, password reset, role assignment, user profile</td>
+            <td style="text-align:right">฿5,000</td>
+          </tr>
+          <tr>
+            <td>1.7</td>
+            <td><strong>Audit Trail System</strong></td>
+            <td>Every data change logged with user ID, timestamp, IP address, old/new values (JSONB)</td>
+            <td style="text-align:right">฿5,000</td>
+          </tr>
+          <tr>
+            <td>1.8</td>
+            <td><strong>Legacy Data Migration Tools</strong></td>
+            <td>4-step pipeline: Excel → staging → validation (7 checks) → production. Safe re-run, duplicate detection</td>
+            <td style="text-align:right">฿8,000</td>
+          </tr>
+          <tr>
+            <td>1.9</td>
+            <td><strong>Database Change Management</strong></td>
+            <td>Alembic migrations for safe future schema evolution. Version-controlled SQL changes</td>
+            <td style="text-align:right">฿2,000</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="3"><strong>Month 1 Subtotal</strong></td>
+            <td style="text-align:right"><strong>฿90,000</strong></td>
+          </tr>
+        </tfoot>
+      </table>
+
+      <div class="callout-green">
+        <p>
+          <strong>What the client gets at Month 1:</strong> A fully operational database and secure API that replaces all Excel spreadsheets. All existing customer and contract data migrated and validated. Ready for the dashboard to be built on top.
+        </p>
+      </div>
+    </div>
+
+    <hr class="divider"/>
+
+    <!-- ── Month 2 ── -->
+    <div class="section">
+      <div class="section-title">
+        <div class="section-icon icon-blue">🖥️</div>
+        <div>
+          <h2>Month 2 — Admin Web Dashboard</h2>
+          <p>Weeks 5–8 · Browser-based staff interface for daily operations</p>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th style="width:5%">#</th>
+            <th style="width:35%">Deliverable</th>
+            <th>Detail</th>
+            <th style="text-align:right;width:15%">Amount (THB)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>2.1</td>
+            <td><strong>Dashboard &amp; KPI Overview</strong></td>
+            <td>Home page with real-time cards: total contracts, active loans, overdue count, monthly revenue, collection rate</td>
+            <td style="text-align:right">฿10,000</td>
+          </tr>
+          <tr>
+            <td>2.2</td>
+            <td><strong>Customer Management UI</strong></td>
+            <td>Search, create, edit customers. Phone/address sub-forms. Guarantor management. Blacklist toggle</td>
+            <td style="text-align:right">฿15,000</td>
+          </tr>
+          <tr>
+            <td>2.3</td>
+            <td><strong>Contract Management UI</strong></td>
+            <td>Create new lease, auto-calculate installments, attach scanned documents, approve/cancel workflow</td>
+            <td style="text-align:right">฿18,000</td>
+          </tr>
+          <tr>
+            <td>2.4</td>
+            <td><strong>Payment Recording UI</strong></td>
+            <td>Record payments by contract, view schedule, mark paid/overdue, late fee calculation, receipt reference</td>
+            <td style="text-align:right">฿12,000</td>
+          </tr>
+          <tr>
+            <td>2.5</td>
+            <td><strong>Product &amp; Dealer Management UI</strong></td>
+            <td>Bike inventory with status tracking (available/leased/maintenance). Dealer profiles and contact info</td>
+            <td style="text-align:right">฿10,000</td>
+          </tr>
+          <tr>
+            <td>2.6</td>
+            <td><strong>Reports &amp; Charts</strong></td>
+            <td>Revenue trends, dealer performance, overdue aging, risk assessment. Exportable to CSV/PDF</td>
+            <td style="text-align:right">฿12,000</td>
+          </tr>
+          <tr>
+            <td>2.7</td>
+            <td><strong>User Admin Panel</strong></td>
+            <td>Staff account management, role assignment, activity log viewer, password reset</td>
+            <td style="text-align:right">฿6,000</td>
+          </tr>
+          <tr>
+            <td>2.8</td>
+            <td><strong>Responsive Design &amp; Polish</strong></td>
+            <td>Works on desktop, tablet, and mobile browsers. Thai language support. Loading states, error handling</td>
+            <td style="text-align:right">฿8,000</td>
+          </tr>
+          <tr>
+            <td>2.9</td>
+            <td><strong>Document &amp; Photo Upload</strong></td>
+            <td>Contract scans, customer ID photos, vehicle photos — uploaded to Supabase Storage with secure links</td>
+            <td style="text-align:right">฿4,000</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="3"><strong>Month 2 Subtotal</strong></td>
+            <td style="text-align:right"><strong>฿95,000</strong></td>
+          </tr>
+        </tfoot>
+      </table>
+
+      <div class="callout">
+        <p>
+          <strong>Technology:</strong> Next.js (React) deployed on Vercel. Modern, fast, SEO-friendly. Staff opens a browser, logs in, and manages everything — no software installation required on office computers.
+        </p>
+      </div>
+    </div>
+
+    <hr class="divider"/>
+
+    <!-- ── Month 3 ── -->
+    <div class="section">
+      <div class="section-title">
+        <div class="section-icon icon-purple">⚡</div>
+        <div>
+          <h2>Month 3 — Accounting Integration &amp; Automation</h2>
+          <p>Weeks 9–12 · Payment automation, notifications, and reporting</p>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th style="width:5%">#</th>
+            <th style="width:35%">Deliverable</th>
+            <th>Detail</th>
+            <th style="text-align:right;width:15%">Amount (THB)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>3.1</td>
+            <td><strong>Email Notifications</strong></td>
+            <td>Automated payment reminders (7 days before due, on due date, 3 days overdue). Resend integration</td>
+            <td style="text-align:right">฿10,000</td>
+          </tr>
+          <tr>
+            <td>3.2</td>
+            <td><strong>Overdue Management Automation</strong></td>
+            <td>Auto-flag overdue contracts, escalation rules, daily overdue report emailed to managers</td>
+            <td style="text-align:right">฿10,000</td>
+          </tr>
+          <tr>
+            <td>3.3</td>
+            <td><strong>Accounting Report Exports</strong></td>
+            <td>Monthly revenue summary, payment reconciliation, outstanding balance sheet — Excel/PDF export</td>
+            <td style="text-align:right">฿12,000</td>
+          </tr>
+          <tr>
+            <td>3.4</td>
+            <td><strong>Commission Calculation</strong></td>
+            <td>Auto-calculate staff and dealer commissions per contract. Payout tracking and history</td>
+            <td style="text-align:right">฿8,000</td>
+          </tr>
+          <tr>
+            <td>3.5</td>
+            <td><strong>Server Monitoring &amp; Alerts</strong></td>
+            <td>UptimeRobot setup — SMS/email alerts if API or database goes offline. Health dashboard</td>
+            <td style="text-align:right">฿3,000</td>
+          </tr>
+          <tr>
+            <td>3.6</td>
+            <td><strong>Local Server Setup &amp; Sync</strong></td>
+            <td>Install Ubuntu + PostgreSQL on local server. Configure pg_dump sync every 4 hours. Nightly backup to external HDD</td>
+            <td style="text-align:right">฿8,000</td>
+          </tr>
+          <tr>
+            <td>3.7</td>
+            <td><strong>Customer Self-Service (PWA)</strong></td>
+            <td>Lightweight page for customers to view their payment schedule and upload documents via mobile browser</td>
+            <td style="text-align:right">฿10,000</td>
+          </tr>
+          <tr>
+            <td>3.8</td>
+            <td><strong>UAT &amp; Go-Live Support</strong></td>
+            <td>User acceptance testing, bug fixes, staff training session, go-live monitoring for 1 week</td>
+            <td style="text-align:right">฿9,000</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="3"><strong>Month 3 Subtotal</strong></td>
+            <td style="text-align:right"><strong>฿70,000</strong></td>
+          </tr>
+        </tfoot>
+      </table>
+
+      <div class="callout-green">
+        <p>
+          <strong>End of Month 3:</strong> The complete system is live — database, API, web dashboard, notifications, reports, local backup, and monitoring. Staff can fully operate the business from the web interface.
+        </p>
+      </div>
+    </div>
+
+    <!-- Development total -->
+    <div class="summary-box">
+      <h3>Development Fee Summary</h3>
+      <div class="summary-row">
+        <span class="summary-label">Month 1 — Database &amp; API Foundation</span>
+        <span class="summary-value accent">฿90,000</span>
+      </div>
+      <div class="summary-row">
+        <span class="summary-label">Month 2 — Admin Web Dashboard</span>
+        <span class="summary-value accent">฿95,000</span>
+      </div>
+      <div class="summary-row">
+        <span class="summary-label">Month 3 — Accounting &amp; Automation</span>
+        <span class="summary-value accent">฿70,000</span>
+      </div>
+      <div class="summary-row">
+        <span class="summary-label">Total Development Fee</span>
+        <span class="summary-value total">฿255,000</span>
+      </div>
+    </div>
+
+    <hr class="divider"/>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════ -->
+  <!-- PART 2: INFRASTRUCTURE                                -->
+  <!-- ══════════════════════════════════════════════════════ -->
+  <div class="band band-infra">☁ Part 2 — Infrastructure &amp; Hosting Costs</div>
+  <div class="body">
+
+    <div class="section">
+      <div class="section-title">
+        <div class="section-icon icon-sky">🌐</div>
+        <div>
+          <h2>A. Cloud Services (Monthly Recurring)</h2>
+          <p>Paid directly to cloud providers — scales with project phases</p>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Service</th>
+            <th>Purpose</th>
+            <th>Phase</th>
+            <th style="text-align:right">THB/month</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Supabase Pro</strong></td>
+            <td>PostgreSQL database, Auth, File storage, CDN</td>
+            <td><span class="badge badge-phase1">Phase 1</span></td>
+            <td style="text-align:right">฿900</td>
+          </tr>
+          <tr>
+            <td><strong>Railway</strong></td>
+            <td>FastAPI backend server hosting</td>
+            <td><span class="badge badge-phase1">Phase 1</span></td>
+            <td style="text-align:right">฿720</td>
+          </tr>
+          <tr>
+            <td><strong>Vercel Pro</strong></td>
+            <td>Next.js dashboard + customer PWA hosting</td>
+            <td><span class="badge badge-phase2">Phase 2</span></td>
+            <td style="text-align:right">฿720</td>
+          </tr>
+          <tr>
+            <td><strong>Resend</strong></td>
+            <td>Email notifications — payment reminders, alerts</td>
+            <td><span class="badge badge-phase3">Phase 3</span></td>
+            <td style="text-align:right">฿720</td>
+          </tr>
+          <tr>
+            <td><strong>UptimeRobot Pro</strong></td>
+            <td>Server health monitoring &amp; downtime alerts</td>
+            <td><span class="badge badge-phase3">Phase 3</span></td>
+            <td style="text-align:right">฿250</td>
+          </tr>
+          <tr>
+            <td><strong>Domain + SSL</strong></td>
+            <td>.co.th domain registration, auto SSL</td>
+            <td><span class="badge badge-phase1">Phase 1</span></td>
+            <td style="text-align:right">฿145</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="2"><strong>Total Cloud (All Phases Active)</strong></td>
+            <td></td>
+            <td style="text-align:right"><strong>฿3,460/month</strong></td>
+          </tr>
+        </tfoot>
+      </table>
+
+      <table style="margin-top:12px;">
+        <thead>
+          <tr><th>Phase</th><th>Services Active</th><th style="text-align:right">Monthly</th><th style="text-align:right">Annual</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="badge badge-phase1">Phase 1</span></td><td>Supabase + Railway + Domain</td><td style="text-align:right">฿1,765</td><td style="text-align:right">฿21,180</td></tr>
+          <tr><td><span class="badge badge-phase2">Phase 2</span></td><td>+ Vercel (dashboard)</td><td style="text-align:right">฿2,485</td><td style="text-align:right">฿29,820</td></tr>
+          <tr><td><span class="badge badge-phase3">Phase 3</span></td><td>+ Resend + UptimeRobot</td><td style="text-align:right">฿3,460</td><td style="text-align:right">฿41,520</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <hr class="divider"/>
+
+    <div class="section">
+      <div class="section-title">
+        <div class="section-icon icon-green">🖥️</div>
+        <div>
+          <h2>B. Local Backup Server (One-Time Purchase)</h2>
+          <p>Office-hosted backup — stores all data locally for redundancy</p>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th>Option A — Budget</th>
+            <th>Option B — Recommended ⭐</th>
+            <th>Option C — NAS</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Hardware</strong></td><td>Beelink EQ12 Pro</td><td><strong>Dell OptiPlex 3080 SFF</strong></td><td>Synology DS223 NAS</td></tr>
+          <tr><td>Specs</td><td>N100 · 16GB · 500GB SSD</td><td><strong>i5 · 16GB · 256GB + 2TB</strong></td><td>2× 4TB RAID-1</td></tr>
+          <tr><td><strong>Price (THB)</strong></td><td>฿10,500–12,200</td><td><strong>฿14,800–17,800</strong></td><td>฿17,700</td></tr>
+          <tr><td>+ Backup HDD</td><td>Seagate 2TB</td><td><strong>WD 4TB external</strong></td><td>Built-in RAID</td></tr>
+          <tr><td>+ UPS</td><td>APC 650VA</td><td><strong>APC 1000VA</strong></td><td>APC 650VA</td></tr>
+          <tr><td>Electricity/month</td><td>฿200</td><td><strong>฿320</strong></td><td>฿100</td></tr>
+        </tbody>
+      </table>
+
+      <div class="callout">
+        <p>
+          <strong>Recommended:</strong> Option B (Dell OptiPlex) — ฿15,800 average. Best balance of price, performance, and storage capacity. Can run PostgreSQL locally + sync photos. All software is free and open-source.
+        </p>
+      </div>
+    </div>
+
+    <hr class="divider"/>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════ -->
+  <!-- PART 3: MAINTENANCE                                   -->
+  <!-- ══════════════════════════════════════════════════════ -->
+  <div class="band band-maint">🔧 Part 3 — Post-Launch Maintenance (Optional)</div>
+  <div class="body">
+
+    <div class="section">
+      <div class="section-title">
+        <div class="section-icon icon-red">🛡️</div>
+        <div>
+          <h2>Ongoing Support &amp; Maintenance</h2>
+          <p>Available after the 3-month development is complete</p>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Support Tier</th>
+            <th>Included</th>
+            <th style="text-align:right">Monthly (THB)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Basic Support</strong></td>
+            <td>Bug fixes, security patches, server monitoring, minor UI adjustments (up to 8 hrs/month)</td>
+            <td style="text-align:right">฿5,000</td>
+          </tr>
+          <tr>
+            <td><strong>Standard Support</strong></td>
+            <td>Everything in Basic + small feature requests, database optimization, monthly health report (up to 16 hrs/month)</td>
+            <td style="text-align:right">฿10,000</td>
+          </tr>
+          <tr>
+            <td><strong>Premium Support</strong></td>
+            <td>Everything in Standard + priority response (&lt;4hrs), new feature development, on-site visit 1×/month (up to 32 hrs/month)</td>
+            <td style="text-align:right">฿18,000</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout-orange">
+        <p>
+          <strong>First month after go-live is included free</strong> — bug fixes and adjustments discovered in the first 30 days after Month 3 delivery are covered at no extra charge. Maintenance contract starts from Month 5 onward.
+        </p>
+      </div>
+
+      <ul class="bullet-list" style="margin-top:12px;">
+        <li><strong>Ad-hoc work</strong> (no monthly contract) — ฿800/hour, minimum 2 hours per request</li>
+        <li><strong>Emergency fixes</strong> — critical system-down issues responded to within 4 hours, regardless of contract</li>
+        <li><strong>Annual discount</strong> — 10% off if maintenance is paid yearly in advance</li>
+      </ul>
+    </div>
+
+    <hr class="divider"/>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════ -->
+  <!-- PART 4: GRAND TOTAL                                   -->
+  <!-- ══════════════════════════════════════════════════════ -->
+  <div class="band band-summary">📊 Part 4 — Grand Total Summary</div>
+  <div class="body">
+
+    <div class="section">
+      <div class="section-title">
+        <div class="section-icon icon-purple">💰</div>
+        <div>
+          <h2>Complete Project Cost Overview</h2>
+          <p>Development + Infrastructure + Year 1 operating costs</p>
+        </div>
+      </div>
+
+      <div class="summary-box">
+        <h3>One-Time Costs</h3>
+        <div class="summary-row">
+          <span class="summary-label">Software development (3 months)</span>
+          <span class="summary-value accent">฿255,000</span>
+        </div>
+        <div class="summary-row">
+          <span class="summary-label">Local backup server hardware (Option B recommended)</span>
+          <span class="summary-value accent">฿15,800</span>
+        </div>
+        <div class="summary-row">
+          <span class="summary-label">Total one-time investment</span>
+          <span class="summary-value total">฿270,800</span>
+        </div>
+      </div>
+
+      <div class="summary-box">
+        <h3>Recurring Costs (Monthly)</h3>
+        <div class="summary-row">
+          <span class="summary-label">Cloud hosting (all phases active)</span>
+          <span class="summary-value accent">฿3,460 / month</span>
+        </div>
+        <div class="summary-row">
+          <span class="summary-label">Local server electricity</span>
+          <span class="summary-value green">฿320 / month</span>
+        </div>
+        <div class="summary-row">
+          <span class="summary-label">Maintenance — Basic (optional, from Month 5)</span>
+          <span class="summary-value green">฿5,000 / month</span>
+        </div>
+        <div class="summary-row">
+          <span class="summary-label">Total monthly recurring</span>
+          <span class="summary-value total">฿3,780 – 8,780 / month</span>
+        </div>
+      </div>
+
+      <div class="summary-box" style="background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 50%, #16213e 100%);">
+        <h3>Year 1 Total Cost of Ownership</h3>
+        <div class="summary-row">
+          <span class="summary-label">Development</span>
+          <span class="summary-value accent">฿255,000</span>
+        </div>
+        <div class="summary-row">
+          <span class="summary-label">Local server hardware</span>
+          <span class="summary-value accent">฿15,800</span>
+        </div>
+        <div class="summary-row">
+          <span class="summary-label">Cloud hosting (12 months, averaged)</span>
+          <span class="summary-value accent">฿31,350</span>
+        </div>
+        <div class="summary-row">
+          <span class="summary-label">Electricity (12 months)</span>
+          <span class="summary-value green">฿3,840</span>
+        </div>
+        <div class="summary-row">
+          <span class="summary-label">Year 1 Grand Total (without maintenance)</span>
+          <span class="summary-value grand">฿305,990</span>
+        </div>
+      </div>
+
+      <div class="callout-green">
+        <p>
+          <strong>Year 2 onward:</strong> Only cloud hosting (฿41,520/year) + electricity (฿3,840/year) + optional maintenance. <strong>Estimated ฿45,360 – ฿105,360/year</strong> depending on support tier chosen. No additional development fees unless new features are requested.
+        </p>
+      </div>
+    </div>
+
+    <hr class="divider"/>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════ -->
+  <!-- PART 5: PAYMENT TERMS                                 -->
+  <!-- ══════════════════════════════════════════════════════ -->
+  <div class="band band-terms">📋 Part 5 — Payment Terms &amp; Conditions</div>
+  <div class="body">
+
+    <div class="section">
+      <div class="section-title">
+        <div class="section-icon icon-orange">💳</div>
+        <div>
+          <h2>Payment Schedule</h2>
+          <p>Development fee split across milestones</p>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Milestone</th>
+            <th>Trigger</th>
+            <th style="text-align:right">%</th>
+            <th style="text-align:right">Amount (THB)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Deposit</strong></td>
+            <td>Upon signing this quotation</td>
+            <td style="text-align:right">30%</td>
+            <td style="text-align:right">฿76,500</td>
+          </tr>
+          <tr>
+            <td><strong>Month 1 complete</strong></td>
+            <td>Database + API delivered &amp; demonstrated</td>
+            <td style="text-align:right">25%</td>
+            <td style="text-align:right">฿63,750</td>
+          </tr>
+          <tr>
+            <td><strong>Month 2 complete</strong></td>
+            <td>Admin dashboard delivered &amp; staff tested</td>
+            <td style="text-align:right">25%</td>
+            <td style="text-align:right">฿63,750</td>
+          </tr>
+          <tr>
+            <td><strong>Final delivery</strong></td>
+            <td>Month 3 complete, system goes live, UAT passed</td>
+            <td style="text-align:right">20%</td>
+            <td style="text-align:right">฿51,000</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="2"><strong>Total Development Fee</strong></td>
+            <td style="text-align:right"><strong>100%</strong></td>
+            <td style="text-align:right"><strong>฿255,000</strong></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <hr class="divider"/>
+
+    <div class="section">
+      <div class="section-title">
+        <div class="section-icon icon-orange">📄</div>
+        <div>
+          <h2>Terms &amp; Conditions</h2>
+          <p>Standard project agreement terms</p>
+        </div>
+      </div>
+
+      <ul class="bullet-list">
+        <li><strong>Quotation validity:</strong> 30 days from date of issue (until April 5, 2026)</li>
+        <li><strong>Payment method:</strong> Bank transfer. Invoice issued at each milestone</li>
+        <li><strong>Cloud costs:</strong> Billed separately — client pays cloud providers directly, or developer pays and invoices monthly</li>
+        <li><strong>Hardware:</strong> Client purchases local server equipment directly. Developer handles setup and configuration at no extra cost</li>
+        <li><strong>Source code:</strong> Full source code ownership transfers to client upon final payment</li>
+        <li><strong>Warranty period:</strong> 30 days free bug-fix support after final delivery (Month 4)</li>
+        <li><strong>Scope changes:</strong> Features not listed in this quotation will be quoted separately. Change requests during development may affect timeline</li>
+        <li><strong>Timeline:</strong> 3 calendar months from deposit date. Delays caused by client (data not provided, feedback delays) may extend the schedule</li>
+        <li><strong>Confidentiality:</strong> All customer data, business logic, and financial information treated as strictly confidential</li>
+        <li><strong>Cancellation:</strong> Work completed up to the cancellation date will be invoiced at the proportional milestone rate. Deposit is non-refundable</li>
+      </ul>
+    </div>
+
+    <hr class="divider"/>
+
+    <!-- What's included / not included -->
+    <div class="section">
+      <div class="cards-2">
+        <div class="card highlight">
+          <div class="card-title">✅ Included in This Quotation</div>
+          <div class="card-body">
+            ▸ Full database design &amp; implementation<br/>
+            ▸ REST API development (FastAPI + Python)<br/>
+            ▸ Admin web dashboard (Next.js)<br/>
+            ▸ Customer self-service page (PWA)<br/>
+            ▸ Legacy Excel data migration<br/>
+            ▸ Authentication &amp; role-based security<br/>
+            ▸ Email notification system<br/>
+            ▸ Local backup server setup<br/>
+            ▸ Cloud deployment &amp; configuration<br/>
+            ▸ Staff training session<br/>
+            ▸ 30-day post-launch warranty<br/>
+            ▸ Full source code handover
+          </div>
+        </div>
+        <div class="card warn">
+          <div class="card-title">⚠️ Not Included (Available as Add-Ons)</div>
+          <div class="card-body">
+            ▸ Mobile native app (iOS/Android)<br/>
+            ▸ SMS notifications (LINE/SMS gateway fees)<br/>
+            ▸ Third-party accounting software integration<br/>
+            ▸ Custom printed report templates<br/>
+            ▸ On-site server hardware installation<br/>
+            ▸ Ongoing cloud subscription fees<br/>
+            ▸ Hardware purchase costs<br/>
+            ▸ Additional languages beyond Thai/English<br/>
+            ▸ Data entry / manual data migration work<br/>
+            ▸ Logo design / custom branding
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider"/>
+
+    <!-- Signature block -->
+    <div class="section">
+      <p style="font-size:10pt; color:#475569; line-height:1.6; margin-bottom:8px;">
+        By signing below, both parties agree to the scope, timeline, payment schedule, and terms outlined in this quotation.
+      </p>
+
+      <div class="sig-grid">
+        <div class="sig-box">
+          <div class="sig-label">Developer — Pobpa</div>
+          <div style="height:50px;"></div>
+          <div class="sig-line"></div>
+          <div class="sig-name">Signature &amp; Name</div>
+          <div class="sig-date">Date: ___ / ___ / 2026</div>
+        </div>
+        <div class="sig-box">
+          <div class="sig-label">Client — Bike Leasing Co., Ltd.</div>
+          <div style="height:50px;"></div>
+          <div class="sig-line"></div>
+          <div class="sig-name">Signature &amp; Name</div>
+          <div class="sig-date">Date: ___ / ___ / 2026</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <span><strong>Pobpa</strong> — Project Quotation for Bike Leasing Co., Ltd.</span>
+    <span>Confidential &nbsp;|&nbsp; March 2026</span>
+  </div>
+
+</div>
+
+<script>
+  // To save as PDF: File → Print → Save as PDF (or Ctrl+P)
+  // Uncomment line below to auto-open print dialog:
+  // window.onload = () => window.print();
+</script>
+</body>
+</html>
